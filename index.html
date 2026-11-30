@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Suparna Dan - Computer Science Engineering student, aspiring software developer and AI enthusiast.">
     <title>Suparna Dan | Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -15,7 +17,18 @@
         <nav class="navbar">
             <a href="#home" class="logo">SD<span>.</span></a>
 
-            <div class="nav-links">
+            <!-- Mobile menu button -->
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
@@ -56,7 +69,11 @@
 
         <div class="hero-image-container">
             <div class="image-glow"></div>
-            <img src="Profile.jpg" alt="Suparna Dan" class="profile-image">
+
+            <img src="Profile.jpg"
+                 alt="Suparna Dan"
+                 class="profile-image">
+
             <div class="floating-card">
                 <span class="floating-icon">✦</span>
                 <div>
@@ -140,83 +157,40 @@
         <div class="section-heading">
             <p class="eyebrow">WHAT I'VE BEEN BUILDING</p>
             <h2>Featured <span>Projects</span></h2>
+            <p class="section-description">
+                Explore my projects by technology.
+            </p>
         </div>
 
-        <div class="projects-grid">
+        <!-- Project filter buttons -->
+        <div class="project-filters" id="project-filters">
+            <button class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+                All
+            </button>
 
-            <article class="project-card">
-                <div class="project-number">01</div>
-                <div class="project-tag">Disaster Management · Web</div>
+            <button class="filter-btn"
+                    data-filter="html-css"
+                    aria-pressed="false">
+                HTML/CSS
+            </button>
 
-                <h3>Bhorosha — RakshaPoint</h3>
+            <button class="filter-btn"
+                    data-filter="javascript"
+                    aria-pressed="false">
+                JavaScript
+            </button>
 
-                <p>
-                    An AI-powered disaster management and emergency response
-                    concept designed to improve emergency coordination,
-                    assistance, and communication.
-                </p>
-
-                <div class="project-tech">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>AI Concept</span>
-                </div>
-
-                <a href="https://suparnadan9-sketch.github.io/Smart-Disaster-Management/"
-                   target="_blank" rel="noopener noreferrer" class="project-link">
-                    View Project ↗
-                </a>
-            </article>
-
-            <article class="project-card">
-                <div class="project-number">02</div>
-                <div class="project-tag">Web Development</div>
-
-                <h3>SafeSphere</h3>
-
-                <p>
-                    A safety-focused project concept exploring digital tools
-                    that can help users access information and support
-                    in potentially unsafe situations.
-                </p>
-
-                <div class="project-tech">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                </div>
-
-                <a href="https://suparnadan9-sketch.github.io/SafeSphere-Women-Safety-App/" target="_blank" rel="noopener noreferrer"class="project-link">
-                     View Project ↗
-                </a>
-            </article>
-
-            <article class="project-card">
-                <div class="project-number">03</div>
-                <div class="project-tag">Programming · DSA</div>
-
-                <h3>Programming Practice</h3>
-
-                <p>
-                    A growing collection of programming exercises,
-                    data structures, algorithms, and problem-solving
-                    implementations developed while learning.
-                </p>
-
-                <div class="project-tech">
-                    <span>C</span>
-                    <span>Java</span>
-                    <span>DSA</span>
-                </div>
-
-                <a href="https://github.com/suparnadan9-sketch" target="_blank"
-                   rel="noopener noreferrer" class="project-link">
-                    Explore GitHub ↗
-                </a>
-            </article>
-
+            <button class="filter-btn"
+                    data-filter="programming"
+                    aria-pressed="false">
+                Programming / DSA
+            </button>
         </div>
+
+        <!-- JavaScript will generate project cards here -->
+        <div class="projects-grid" id="projects-grid"></div>
     </section>
 
     <!-- Achievements Section -->
@@ -339,8 +313,6 @@
                 </div>
             </div>
 
-            
-
         </div>
     </section>
 
@@ -356,6 +328,7 @@
         </div>
 
         <div class="contact-card">
+
             <a href="mailto:suparnadan9@gmail.com" class="contact-item">
                 <span class="contact-icon">✉</span>
                 <div>
@@ -364,8 +337,10 @@
                 </div>
             </a>
 
-            <a href="https://github.com/suparnadan9-sketch" target="_blank"
-               rel="noopener noreferrer" class="contact-item">
+            <a href="https://github.com/suparnadan9-sketch"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-item">
                 <span class="contact-icon">⌘</span>
                 <div>
                     <strong>GitHub</strong>
@@ -373,14 +348,17 @@
                 </div>
             </a>
 
-            <a href="https://www.linkedin.com/in/suparna-dan-659595365/" target="_blank"
-               rel="noopener noreferrer" class="contact-item">
+            <a href="https://www.linkedin.com/in/suparna-dan-659595365/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-item">
                 <span class="contact-icon">in</span>
                 <div>
                     <strong>LinkedIn</strong>
                     <p>Connect professionally</p>
                 </div>
             </a>
+
         </div>
     </section>
 

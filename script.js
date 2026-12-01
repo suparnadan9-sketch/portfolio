@@ -1,5 +1,6 @@
 /* =========================================
-   WEEK 2 — PORTFOLIO JAVASCRIPT
+   PORTFOLIO — WEEK 3
+   GitHub API + Dark/Light Mode
 ========================================= */
 
 
@@ -7,34 +8,31 @@
    1. MOBILE NAVIGATION
 ========================================= */
 
-// Select the menu button and navigation links
 const menuToggle = document.querySelector("#menu-toggle");
 const navLinks = document.querySelector("#nav-links");
 
-// Open and close the mobile menu when the button is clicked
+
+// Open and close mobile menu
+
 menuToggle.addEventListener("click", function () {
 
-    // Toggle the open class
     navLinks.classList.toggle("open");
-
-    // Toggle the active class for hamburger animation
     menuToggle.classList.toggle("active");
 
-    // Check whether the menu is open
     const isOpen = navLinks.classList.contains("open");
 
-    // Update accessibility attribute
     menuToggle.setAttribute("aria-expanded", isOpen);
 
-    // Update button label
     menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Close navigation menu" : "Open navigation menu"
     );
+
 });
 
 
-// Close the mobile menu when a navigation link is clicked
+// Close menu when a navigation link is clicked
+
 const navigationItems = navLinks.querySelectorAll("a");
 
 navigationItems.forEach(function (link) {
@@ -45,12 +43,19 @@ navigationItems.forEach(function (link) {
         menuToggle.classList.remove("active");
 
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
     });
+
 });
 
 
 // Close menu using Escape key
+
 document.addEventListener("keydown", function (event) {
 
     if (event.key === "Escape") {
@@ -59,16 +64,131 @@ document.addEventListener("keydown", function (event) {
         menuToggle.classList.remove("active");
 
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
     }
+
 });
 
 
 /* =========================================
-   2. PROJECT DATA
+   2. DARK / LIGHT THEME
 ========================================= */
 
-// Store all projects in an array of objects
+const themeToggle = document.querySelector("#theme-toggle");
+
+
+// Apply a theme
+
+function applyTheme(theme) {
+
+    document.body.classList.remove("dark", "light");
+
+    document.body.classList.add(theme);
+
+
+    if (theme === "light") {
+
+        themeToggle.textContent = "🌙";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+        themeToggle.setAttribute(
+            "title",
+            "Switch to dark mode"
+        );
+
+    } else {
+
+        themeToggle.textContent = "☀️";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+        themeToggle.setAttribute(
+            "title",
+            "Switch to light mode"
+        );
+
+    }
+
+}
+
+
+// Read saved theme
+
+let savedTheme = "dark";
+
+try {
+
+    savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+
+} catch (error) {
+
+    console.log("Local storage is unavailable.");
+
+}
+
+
+// Make sure saved theme is valid
+
+if (savedTheme !== "light" && savedTheme !== "dark") {
+
+    savedTheme = "dark";
+
+}
+
+
+// Apply theme on page load
+
+applyTheme(savedTheme);
+
+
+// Toggle theme when button is clicked
+
+themeToggle.addEventListener("click", function () {
+
+    const currentTheme = document.body.classList.contains("light")
+        ? "light"
+        : "dark";
+
+    const newTheme = currentTheme === "dark"
+        ? "light"
+        : "dark";
+
+
+    // Apply new theme
+
+    applyTheme(newTheme);
+
+
+    // Save preference in localStorage
+
+    try {
+
+        localStorage.setItem("portfolio-theme", newTheme);
+
+    } catch (error) {
+
+        console.log("Unable to save theme preference.");
+
+    }
+
+});
+
+
+/* =========================================
+   3. PROJECT DATA
+========================================= */
 
 const projects = [
 
@@ -118,30 +238,17 @@ const projects = [
 
 
 /* =========================================
-   3. SELECT PROJECT CONTAINER
+   4. RENDER PROJECTS
 ========================================= */
-
-// Find the container where project cards will appear
 
 const projectsGrid = document.querySelector("#projects-grid");
 
 
-/* =========================================
-   4. RENDER PROJECTS
-========================================= */
-
-// This function creates project cards from the projects array
-
 function renderProjects(projectList) {
 
-    // Clear the previous cards
-    projectsGrid.innerHTML = "";
+    projectsGrid.innerHTML = projectList.map(function (project, index) {
 
-    // Loop through each project
-    projectList.forEach(function (project, index) {
-
-        // Create a new project card
-        const projectCard = `
+        return `
             <article class="project-card">
 
                 <div class="project-number">
@@ -158,7 +265,9 @@ function renderProjects(projectList) {
 
                 <div class="project-tech">
                     ${project.tags.map(function (tag) {
+
                         return `<span>${tag}</span>`;
+
                     }).join("")}
                 </div>
 
@@ -172,10 +281,7 @@ function renderProjects(projectList) {
             </article>
         `;
 
-        // Add the card to the project container
-        projectsGrid.innerHTML += projectCard;
-
-    });
+    }).join("");
 
 }
 
@@ -184,31 +290,24 @@ function renderProjects(projectList) {
    5. PROJECT FILTERS
 ========================================= */
 
-// Select all filter buttons
-
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-
-// Add click event to each filter button
 
 filterButtons.forEach(function (button) {
 
     button.addEventListener("click", function () {
 
-        // Get the selected filter
         const selectedFilter = button.dataset.filter;
 
-        // Filter the projects
         let filteredProjects;
+
 
         if (selectedFilter === "all") {
 
-            // Show every project
             filteredProjects = projects;
 
         } else {
 
-            // Show projects matching the selected category
             filteredProjects = projects.filter(function (project) {
 
                 return project.category.includes(selectedFilter);
@@ -217,21 +316,27 @@ filterButtons.forEach(function (button) {
 
         }
 
-        // Render the filtered projects
+
+        // Display filtered projects
+
         renderProjects(filteredProjects);
 
 
-        // Remove active class from all buttons
+        // Remove active state from every button
+
         filterButtons.forEach(function (btn) {
 
             btn.classList.remove("active");
+
             btn.setAttribute("aria-pressed", "false");
 
         });
 
 
-        // Highlight the clicked button
+        // Set active state on selected button
+
         button.classList.add("active");
+
         button.setAttribute("aria-pressed", "true");
 
     });
@@ -239,17 +344,342 @@ filterButtons.forEach(function (button) {
 });
 
 
-/* =========================================
-   6. INITIAL RENDER
-========================================= */
-
-// Display all projects when the page first loads
+// Display all projects initially
 
 renderProjects(projects);
 
 
 /* =========================================
-   7. CONSOLE MESSAGE
+   6. GITHUB API
 ========================================= */
 
-console.log("Portfolio Week 2 JavaScript loaded successfully!");
+const reposGrid = document.querySelector("#repos-grid");
+const reposStatus = document.querySelector("#repos-status");
+
+const languageFilter = document.querySelector("#repo-language-filter");
+
+const githubUsername = "suparnadan9-sketch";
+
+const githubAPI =
+    `https://api.github.com/users/${githubUsername}/repos?per_page=100&sort=updated`;
+
+
+// Store fetched repositories
+
+let githubRepos = [];
+
+
+/* =========================================
+   7. HTML ESCAPE FUNCTION
+========================================= */
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =========================================
+   8. LOAD REPOSITORIES
+========================================= */
+
+async function loadRepos() {
+
+    // Display loading message
+
+    reposStatus.textContent = "Loading repositories...";
+
+    reposGrid.innerHTML = "";
+
+
+    try {
+
+        // Send request to GitHub API
+
+        const response = await fetch(githubAPI);
+
+
+        // Check whether request succeeded
+
+        if (!response.ok) {
+
+            throw new Error("GitHub API request failed.");
+
+        }
+
+
+        // Convert response to JSON
+
+        const repos = await response.json();
+
+
+        // Sort repositories by last updated
+
+        githubRepos = repos.sort(function (a, b) {
+
+            return new Date(b.updated_at) - new Date(a.updated_at);
+
+        });
+
+
+        // Handle empty repository list
+
+        if (githubRepos.length === 0) {
+
+            reposStatus.textContent =
+                "No public repositories found.";
+
+            return;
+
+        }
+
+
+        // Remove loading message
+
+        reposStatus.textContent = "";
+
+
+        // Create language filter
+
+        createLanguageFilter(githubRepos);
+
+
+        // Render repository cards
+
+        renderRepos(githubRepos);
+
+
+    } catch (error) {
+
+        // Handle errors
+
+        console.error("GitHub API error:", error);
+
+        reposStatus.textContent =
+            "Unable to load repositories right now. Please try again later.";
+
+        reposGrid.innerHTML = "";
+
+    }
+
+}
+
+
+/* =========================================
+   9. CREATE LANGUAGE FILTER
+========================================= */
+
+function createLanguageFilter(repos) {
+
+    // Find unique languages
+
+    const languages = [...new Set(
+
+        repos
+
+            .map(function (repo) {
+
+                return repo.language;
+
+            })
+
+            .filter(function (language) {
+
+                return language !== null;
+
+            })
+
+    )].sort();
+
+
+    // Create dropdown options
+
+    languageFilter.innerHTML = `
+
+        <option value="all">
+            All Languages
+        </option>
+
+        ${languages.map(function (language) {
+
+            return `
+
+                <option value="${escapeHTML(language)}">
+                    ${escapeHTML(language)}
+                </option>
+
+            `;
+
+        }).join("")}
+
+    `;
+
+}
+
+
+/* =========================================
+   10. RENDER REPOSITORY CARDS
+========================================= */
+
+function renderRepos(repoList) {
+
+    // Handle empty filtered results
+
+    if (repoList.length === 0) {
+
+        reposGrid.innerHTML = "";
+
+        reposStatus.textContent =
+            "No repositories found for this language.";
+
+        return;
+
+    }
+
+
+    // Clear status message
+
+    reposStatus.textContent = "";
+
+
+    // Generate repository cards
+
+    reposGrid.innerHTML = repoList.map(function (repo) {
+
+        const description = repo.description
+
+            ? escapeHTML(repo.description)
+
+            : "No description yet.";
+
+
+        const language = repo.language
+
+            ? escapeHTML(repo.language)
+
+            : "Not specified";
+
+
+        return `
+
+            <article class="repo-card">
+
+                <div class="repo-card-top">
+
+                    <span class="repo-icon">⌘</span>
+
+                    <span class="repo-stars">
+                        ⭐ ${repo.stargazers_count}
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    ${escapeHTML(repo.name)}
+                </h3>
+
+
+                <p class="repo-description">
+                    ${description}
+                </p>
+
+
+                <div class="repo-meta">
+
+                    <span class="repo-language">
+
+                        <span class="language-dot"></span>
+
+                        ${language}
+
+                    </span>
+
+
+                    <span class="repo-forks">
+                        Forks: ${repo.forks_count}
+                    </span>
+
+                </div>
+
+
+                <a href="${repo.html_url}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-link">
+
+                    View Repository ↗
+
+                </a>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+
+/* =========================================
+   11. LANGUAGE FILTER
+========================================= */
+
+languageFilter.addEventListener("change", function () {
+
+    const selectedLanguage = languageFilter.value;
+
+    let filteredRepos;
+
+
+    // Display all repositories
+
+    if (selectedLanguage === "all") {
+
+        filteredRepos = githubRepos;
+
+    } else {
+
+        // Filter according to language
+
+        filteredRepos = githubRepos.filter(function (repo) {
+
+            return repo.language === selectedLanguage;
+
+        });
+
+    }
+
+
+    // Render filtered results
+
+    renderRepos(filteredRepos);
+
+});
+
+
+/* =========================================
+   12. FETCH GITHUB DATA
+========================================= */
+
+// Load repositories when page loads
+
+loadRepos();
+
+
+/* =========================================
+   13. CONSOLE MESSAGE
+========================================= */
+
+console.log("Portfolio Week 3 JavaScript loaded successfully!");

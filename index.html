@@ -15,32 +15,49 @@
     <!-- Navigation -->
     <header class="header">
         <nav class="navbar">
-            <a href="#home" class="logo">SD<span>.</span></a>
 
-            <!-- Mobile menu button -->
-            <button class="menu-toggle"
-                    id="menu-toggle"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false"
-                    aria-controls="nav-links">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <a href="#home" class="logo">SD<span>.</span></a>
 
             <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
+                <a href="#github-repos">GitHub</a>
                 <a href="#achievements">Achievements</a>
                 <a href="#certificates">Certificates</a>
                 <a href="#contact" class="nav-contact">Contact</a>
             </div>
+
+            <div class="nav-controls">
+
+                <!-- Theme Toggle -->
+                <button class="theme-toggle"
+                        id="theme-toggle"
+                        aria-label="Switch to light mode"
+                        title="Switch to light mode">
+                    ☀️
+                </button>
+
+                <!-- Mobile Menu -->
+                <button class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                        aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
         </nav>
     </header>
 
+
     <!-- Hero Section -->
     <section id="home" class="hero">
+
         <div class="hero-content">
 
             <p class="eyebrow">COMPUTER SCIENCE ENGINEERING STUDENT</p>
@@ -55,8 +72,13 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">Explore My Work ↗</a>
-                <a href="#contact" class="btn secondary-btn">Let's Connect</a>
+                <a href="#projects" class="btn primary-btn">
+                    Explore My Work ↗
+                </a>
+
+                <a href="#contact" class="btn secondary-btn">
+                    Let's Connect
+                </a>
             </div>
 
             <div class="hero-tags">
@@ -67,7 +89,9 @@
 
         </div>
 
+
         <div class="hero-image-container">
+
             <div class="image-glow"></div>
 
             <img src="Profile.jpg"
@@ -76,22 +100,28 @@
 
             <div class="floating-card">
                 <span class="floating-icon">✦</span>
+
                 <div>
                     <strong>Learning & Building</strong>
                     <small>One project at a time</small>
                 </div>
             </div>
+
         </div>
+
     </section>
+
 
     <!-- About Section -->
     <section id="about" class="section">
+
         <div class="section-heading">
             <p class="eyebrow">GET TO KNOW ME</p>
             <h2>About <span>Me</span></h2>
         </div>
 
         <div class="about-card">
+
             <p>
                 I am a Computer Science and Engineering student at RCC Institute
                 of Information Technology, passionate about technology,
@@ -109,11 +139,15 @@
                 My goal is to grow into a skilled software engineer and build
                 technology that creates a meaningful impact.
             </p>
+
         </div>
+
     </section>
+
 
     <!-- Skills Section -->
     <section id="skills" class="section">
+
         <div class="section-heading">
             <p class="eyebrow">WHAT I'M LEARNING</p>
             <h2>My <span>Skills</span></h2>
@@ -125,45 +159,59 @@
                 <div class="skill-icon">⌨</div>
                 <h3>Programming</h3>
                 <p>C · Java · Python</p>
-                <small>Building programming fundamentals and problem-solving skills.</small>
+                <small>
+                    Building programming fundamentals and problem-solving skills.
+                </small>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">🌐</div>
                 <h3>Web Development</h3>
                 <p>HTML · CSS · JavaScript</p>
-                <small>Creating responsive and user-friendly web experiences.</small>
+                <small>
+                    Creating responsive and user-friendly web experiences.
+                </small>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">🧠</div>
                 <h3>Core Computer Science</h3>
                 <p>DSA · OOP · DBMS</p>
-                <small>Developing strong foundations in computer science.</small>
+                <small>
+                    Developing strong foundations in computer science.
+                </small>
             </div>
 
             <div class="skill-card">
                 <div class="skill-icon">🤖</div>
                 <h3>AI & Technology</h3>
                 <p>AI · Generative AI · Cloud</p>
-                <small>Exploring emerging technologies and their applications.</small>
+                <small>
+                    Exploring emerging technologies and their applications.
+                </small>
             </div>
 
         </div>
+
     </section>
 
-    <!-- Projects Section -->
+
+    <!-- Featured Projects Section -->
     <section id="projects" class="section">
+
         <div class="section-heading">
             <p class="eyebrow">WHAT I'VE BEEN BUILDING</p>
             <h2>Featured <span>Projects</span></h2>
+
             <p class="section-description">
                 Explore my projects by technology.
             </p>
         </div>
 
-        <!-- Project filter buttons -->
+
+        <!-- Project Filters -->
         <div class="project-filters" id="project-filters">
+
             <button class="filter-btn active"
                     data-filter="all"
                     aria-pressed="true">
@@ -187,14 +235,75 @@
                     aria-pressed="false">
                 Programming / DSA
             </button>
+
         </div>
 
-        <!-- JavaScript will generate project cards here -->
+
+        <!-- JavaScript renders projects here -->
         <div class="projects-grid" id="projects-grid"></div>
+
     </section>
+
+
+    <!-- GitHub Repositories Section -->
+    <section id="github-repos" class="section">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">OPEN SOURCE & CODE</p>
+
+            <h2>My GitHub <span>Repositories</span></h2>
+
+            <p class="section-description">
+                Explore my coding journey, projects, and programming practice
+                directly from GitHub.
+            </p>
+
+        </div>
+
+
+        <!-- Repository Language Filter -->
+        <div class="repo-filter-container">
+
+            <label for="repo-language-filter">
+                Filter by language:
+            </label>
+
+            <select id="repo-language-filter">
+                <option value="all">All Languages</option>
+            </select>
+
+        </div>
+
+
+        <!-- Loading/Error Status -->
+        <div id="repos-status" class="repos-status">
+            Loading repositories...
+        </div>
+
+
+        <!-- GitHub Repository Cards -->
+        <div class="repos-grid" id="repos-grid"></div>
+
+
+        <!-- GitHub Profile Button -->
+        <div class="github-profile-link">
+
+            <a href="https://github.com/suparnadan9-sketch"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn secondary-btn">
+                Visit My GitHub Profile ↗
+            </a>
+
+        </div>
+
+    </section>
+
 
     <!-- Achievements Section -->
     <section id="achievements" class="section">
+
         <div class="section-heading">
             <p class="eyebrow">MILESTONES ALONG THE WAY</p>
             <h2>Achievements & <span>Recognition</span></h2>
@@ -238,18 +347,26 @@
             </div>
 
         </div>
+
     </section>
+
 
     <!-- Certificates Section -->
     <section id="certificates" class="section">
+
         <div class="section-heading">
+
             <p class="eyebrow">LEARNING NEVER STOPS</p>
+
             <h2>Certificates & <span>Learning</span></h2>
+
             <p class="section-description">
                 Courses, certifications, and learning experiences
                 that are helping me grow.
             </p>
+
         </div>
+
 
         <div class="certificates-grid">
 
@@ -257,56 +374,67 @@
                 <img src="Certificate-python.jpg"
                      alt="Python Software Programmer Certificate"
                      loading="lazy">
+
                 <div class="certificate-info">
                     <h3>Software Programmer — Python</h3>
                     <p>FutureSkills Prime · NASSCOM</p>
                 </div>
             </div>
 
+
             <div class="certificate-card">
                 <img src="Certificate-Tata-Forage.jpg"
                      alt="Tata Forage Cybersecurity Analyst Simulation Certificate"
                      loading="lazy">
+
                 <div class="certificate-info">
                     <h3>Cybersecurity Analyst Simulation</h3>
                     <p>Tata · Forage</p>
                 </div>
             </div>
 
+
             <div class="certificate-card">
                 <img src="Certificate-Google-cloud.jpg"
                      alt="Google Cloud learning badges"
                      loading="lazy">
+
                 <div class="certificate-info">
                     <h3>Google Cloud</h3>
                     <p>Cloud Learning & Badges</p>
                 </div>
             </div>
 
+
             <div class="certificate-card">
                 <img src="Certificate-Generative-Ai.jpg"
                      alt="Generative AI Certificate"
                      loading="lazy">
+
                 <div class="certificate-info">
                     <h3>What Is Generative AI?</h3>
                     <p>LinkedIn Learning</p>
                 </div>
             </div>
 
+
             <div class="certificate-card">
                 <img src="Certificate-hp-life.jpg"
                      alt="HP LIFE AI for Business Professionals certificate"
                      loading="lazy">
+
                 <div class="certificate-info">
                     <h3>AI for Business Professionals</h3>
                     <p>HP LIFE</p>
                 </div>
             </div>
 
+
             <div class="certificate-card">
                 <img src="Certificate-Microsoft.jpg"
                      alt="Microsoft Learn Intro to AI Concepts certificate"
                      loading="lazy">
+
                 <div class="certificate-info">
                     <h3>Introduction to AI Concepts</h3>
                     <p>Microsoft Learn</p>
@@ -314,56 +442,79 @@
             </div>
 
         </div>
+
     </section>
+
 
     <!-- Contact Section -->
     <section id="contact" class="section contact-section">
+
         <div class="section-heading">
+
             <p class="eyebrow">LET'S CONNECT</p>
+
             <h2>Let's Build Something <span>Great</span></h2>
+
             <p class="section-description">
                 I'm always open to learning, collaborating,
                 and connecting with people in technology.
             </p>
+
         </div>
+
 
         <div class="contact-card">
 
-            <a href="mailto:suparnadan9@gmail.com" class="contact-item">
+            <a href="mailto:suparnadan@gmail.com"
+               class="contact-item">
+
                 <span class="contact-icon">✉</span>
+
                 <div>
                     <strong>Email</strong>
                     <p>Let's talk</p>
                 </div>
+
             </a>
+
 
             <a href="https://github.com/suparnadan9-sketch"
                target="_blank"
                rel="noopener noreferrer"
                class="contact-item">
+
                 <span class="contact-icon">⌘</span>
+
                 <div>
                     <strong>GitHub</strong>
                     <p>Explore my projects</p>
                 </div>
+
             </a>
+
 
             <a href="https://www.linkedin.com/in/suparna-dan-659595365/"
                target="_blank"
                rel="noopener noreferrer"
                class="contact-item">
+
                 <span class="contact-icon">in</span>
+
                 <div>
                     <strong>LinkedIn</strong>
                     <p>Connect professionally</p>
                 </div>
+
             </a>
 
         </div>
+
     </section>
+
 
     <!-- Footer -->
     <footer class="footer">
+
         <a href="#home" class="logo">SD<span>.</span></a>
 
         <p>Designed & built with curiosity and code.</p>
@@ -371,6 +522,7 @@
         <p class="copyright">
             © 2026 Suparna Dan · All rights reserved.
         </p>
+
     </footer>
 
 </body>

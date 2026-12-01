@@ -1,6 +1,11 @@
 /* =========================================
-   PREMIUM PORTFOLIO
-   Dark | Violet | Cyan | Responsive
+   PREMIUM PORTFOLIO — WEEK 3
+   Dark / Light | Violet / Cyan | Responsive
+========================================= */
+
+
+/* =========================================
+   1. THEME VARIABLES
 ========================================= */
 
 :root {
@@ -21,7 +26,52 @@
     --shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
-/* RESET */
+
+/* Dark Theme */
+
+body.dark {
+    --bg: #080b16;
+    --bg-light: #101628;
+    --card: rgba(18, 26, 44, 0.88);
+
+    --text: #f1f5ff;
+    --muted: #a3aec6;
+
+    --purple: #a78bfa;
+    --cyan: #67e8f9;
+
+    --border: rgba(255, 255, 255, 0.09);
+
+    --gradient: linear-gradient(135deg, #a78bfa, #67e8f9);
+
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Light Theme */
+
+body.light {
+    --bg: #f5f7fc;
+    --bg-light: #e9edf6;
+    --card: rgba(255, 255, 255, 0.92);
+
+    --text: #182033;
+    --muted: #59657a;
+
+    --purple: #7652d5;
+    --cyan: #087e99;
+
+    --border: rgba(25, 38, 65, 0.12);
+
+    --gradient: linear-gradient(135deg, #7652d5, #087e99);
+
+    --shadow: 0 20px 60px rgba(30, 50, 80, 0.09);
+}
+
+
+/* =========================================
+   2. RESET & GLOBAL
+========================================= */
 
 * {
     margin: 0;
@@ -41,6 +91,7 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
     position: relative;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -62,7 +113,10 @@ img {
     color: var(--bg);
 }
 
-/* BACKGROUND GLOW */
+
+/* =========================================
+   3. BACKGROUND GLOW
+========================================= */
 
 body::before,
 body::after {
@@ -101,8 +155,9 @@ body::after {
     }
 }
 
+
 /* =========================================
-   NAVIGATION
+   4. NAVIGATION
 ========================================= */
 
 .header {
@@ -116,6 +171,12 @@ body::after {
     -webkit-backdrop-filter: blur(18px);
 
     border-bottom: 1px solid var(--border);
+
+    transition: background 0.3s ease;
+}
+
+body.light .header {
+    background: rgba(245, 247, 252, 0.88);
 }
 
 .navbar {
@@ -126,29 +187,33 @@ body::after {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    gap: 20px;
 }
 
 .logo {
     font-size: 1.8rem;
     font-weight: 800;
     letter-spacing: -2px;
+    flex-shrink: 0;
 }
 
 .logo span {
     color: var(--cyan);
 }
 
-/* Desktop navigation */
+
+/* Navigation links */
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 22px;
 }
 
 .nav-links a {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     position: relative;
     transition: color 0.3s ease;
 }
@@ -165,7 +230,7 @@ body::after {
 }
 
 .nav-links a:hover {
-    color: white;
+    color: var(--text);
 }
 
 .nav-links a:hover::after {
@@ -184,7 +249,46 @@ body::after {
     box-shadow: 0 0 20px rgba(167, 139, 250, 0.15);
 }
 
-/* Hamburger button — hidden on desktop */
+
+/* Navigation controls */
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Theme toggle */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.1rem;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--card);
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.08);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.15);
+}
+
+
+/* Hamburger */
 
 .menu-toggle {
     display: none;
@@ -205,8 +309,6 @@ body::after {
     transition: 0.3s ease;
 }
 
-/* Hamburger transforms into X */
-
 .menu-toggle.active span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
 }
@@ -219,8 +321,9 @@ body::after {
     transform: translateY(-7px) rotate(-45deg);
 }
 
+
 /* =========================================
-   HERO
+   5. HERO
 ========================================= */
 
 .hero {
@@ -289,7 +392,8 @@ body::after {
     margin-bottom: 30px;
 }
 
-/* HERO BUTTONS */
+
+/* Hero Buttons */
 
 .hero-buttons {
     display: flex;
@@ -304,9 +408,7 @@ body::after {
     font-weight: 700;
     font-size: 0.9rem;
 
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn:hover {
@@ -326,6 +428,7 @@ body::after {
 .secondary-btn {
     border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
 }
 
 .secondary-btn:hover {
@@ -333,7 +436,8 @@ body::after {
     box-shadow: 0 0 20px rgba(103, 232, 249, 0.1);
 }
 
-/* HERO TAGS */
+
+/* Hero tags */
 
 .hero-tags {
     margin-top: 30px;
@@ -358,8 +462,9 @@ body::after {
     transform: translateY(-3px);
 }
 
+
 /* =========================================
-   PROFILE IMAGE
+   6. PROFILE IMAGE
 ========================================= */
 
 .hero-image-container {
@@ -384,7 +489,6 @@ body::after {
     background: var(--gradient);
     filter: blur(65px);
     opacity: 0.25;
-
     animation: glowPulse 4s ease-in-out infinite;
 }
 
@@ -424,7 +528,8 @@ body::after {
     transform: scale(1.04);
 }
 
-/* FLOATING CARD */
+
+/* Floating card */
 
 .floating-card {
     position: absolute;
@@ -438,7 +543,7 @@ body::after {
     padding: 14px 18px;
 
     border: 1px solid var(--border);
-    background: rgba(18, 26, 44, 0.85);
+    background: var(--card);
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -474,8 +579,9 @@ body::after {
     }
 }
 
+
 /* =========================================
-   COMMON SECTION SETTINGS
+   7. COMMON SECTIONS
 ========================================= */
 
 .section {
@@ -500,8 +606,9 @@ body::after {
     margin: 15px auto 0;
 }
 
+
 /* =========================================
-   ABOUT
+   8. ABOUT
 ========================================= */
 
 .about-card {
@@ -549,8 +656,9 @@ body::after {
     margin-bottom: 0;
 }
 
+
 /* =========================================
-   SKILLS
+   9. SKILLS
 ========================================= */
 
 .skills-grid {
@@ -610,8 +718,9 @@ body::after {
     line-height: 1.6;
 }
 
+
 /* =========================================
-   PROJECT FILTER BUTTONS
+   10. PROJECT FILTERS
 ========================================= */
 
 .project-filters {
@@ -664,8 +773,9 @@ body::after {
     outline-offset: 4px;
 }
 
+
 /* =========================================
-   PROJECT CARDS
+   11. PROJECT CARDS
 ========================================= */
 
 .projects-grid {
@@ -676,7 +786,6 @@ body::after {
 
 .project-card {
     position: relative;
-
     padding: 32px;
 
     background: var(--card);
@@ -710,8 +819,6 @@ body::after {
         transform: translateY(0);
     }
 }
-
-/* Animated top border */
 
 .project-card::before {
     content: "";
@@ -793,8 +900,6 @@ body::after {
     border-radius: 20px;
 
     padding: 5px 10px;
-
-    transition: border-color 0.3s ease;
 }
 
 .project-card:hover .project-tech span {
@@ -815,8 +920,213 @@ body::after {
     transform: translateX(5px);
 }
 
+
 /* =========================================
-   ACHIEVEMENTS
+   12. GITHUB REPOSITORIES
+========================================= */
+
+.repo-filter-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 30px;
+
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* Language dropdown */
+
+#repo-language-filter {
+    padding: 10px 16px;
+
+    border-radius: 10px;
+    border: 1px solid var(--border);
+
+    background: var(--card);
+    color: var(--text);
+
+    font: inherit;
+    cursor: pointer;
+}
+
+#repo-language-filter:focus-visible {
+    border-color: var(--cyan);
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+#repo-language-filter option {
+    background: var(--bg);
+    color: var(--text);
+}
+
+
+/* Loading / error message */
+
+.repos-status {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 15px;
+    font-size: 0.95rem;
+}
+
+
+/* Repositories grid */
+
+.repos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+
+/* Repository card */
+
+.repo-card {
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    min-width: 0;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+    animation: cardAppear 0.4s ease both;
+}
+
+.repo-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(167, 139, 250, 0.45);
+
+    box-shadow:
+        0 12px 35px rgba(167, 139, 250, 0.08),
+        0 12px 35px rgba(103, 232, 249, 0.04);
+}
+
+
+/* Repository card top row */
+
+.repo-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.repo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(167, 139, 250, 0.1);
+    color: var(--cyan);
+
+    font-size: 1.3rem;
+}
+
+.repo-stars {
+    font-size: 0.8rem;
+    color: var(--muted);
+
+    padding: 6px 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+
+/* Repository title */
+
+.repo-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Description */
+
+.repo-description {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+
+    flex-grow: 1;
+}
+
+
+/* Repository details */
+
+.repo-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.repo-language {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.language-dot {
+    width: 9px;
+    height: 9px;
+
+    display: inline-block;
+
+    border-radius: 50%;
+    background: var(--purple);
+}
+
+.repo-forks {
+    color: var(--muted);
+}
+
+
+/* GitHub profile button */
+
+.github-profile-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+
+/* =========================================
+   13. ACHIEVEMENTS
 ========================================= */
 
 .achievements-grid {
@@ -868,8 +1178,9 @@ body::after {
     margin-bottom: 5px;
 }
 
+
 /* =========================================
-   CERTIFICATES
+   14. CERTIFICATES
 ========================================= */
 
 .certificates-grid {
@@ -925,8 +1236,9 @@ body::after {
     font-size: 0.85rem;
 }
 
+
 /* =========================================
-   CONTACT
+   15. CONTACT
 ========================================= */
 
 .contact-section {
@@ -1002,8 +1314,9 @@ body::after {
     font-size: 0.8rem;
 }
 
+
 /* =========================================
-   FOOTER
+   16. FOOTER
 ========================================= */
 
 .footer {
@@ -1015,6 +1328,10 @@ body::after {
     background: rgba(16, 22, 40, 0.75);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
+}
+
+body.light .footer {
+    background: rgba(233, 237, 246, 0.8);
 }
 
 .footer .logo {
@@ -1033,8 +1350,9 @@ body::after {
     opacity: 0.7;
 }
 
+
 /* =========================================
-   ENTRANCE ANIMATIONS
+   17. ANIMATIONS
 ========================================= */
 
 @keyframes slideUp {
@@ -1061,8 +1379,9 @@ body::after {
     }
 }
 
+
 /* =========================================
-   TABLET
+   18. TABLET
 ========================================= */
 
 @media (max-width: 1000px) {
@@ -1085,21 +1404,21 @@ body::after {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .projects-grid {
+    .projects-grid,
+    .repos-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .certificates-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
+    .certificates-grid,
     .achievements-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
+
 /* =========================================
-   MOBILE
+   19. MOBILE
 ========================================= */
 
 @media (max-width: 700px) {
@@ -1110,6 +1429,16 @@ body::after {
         position: relative;
         padding: 15px 20px;
         flex-direction: row;
+        gap: 10px;
+    }
+
+    .nav-controls {
+        gap: 8px;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
     }
 
     .menu-toggle {
@@ -1138,6 +1467,10 @@ body::after {
         border-bottom: 1px solid var(--border);
 
         box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    body.light .nav-links {
+        background: rgba(245, 247, 252, 0.98);
     }
 
     .nav-links.open {
@@ -1171,6 +1504,7 @@ body::after {
     .nav-links a::after {
         display: none;
     }
+
 
     /* Hero */
 
@@ -1220,6 +1554,7 @@ body::after {
         padding: 10px 12px;
     }
 
+
     /* Sections */
 
     .section {
@@ -1236,6 +1571,7 @@ body::after {
 
     .skills-grid,
     .projects-grid,
+    .repos-grid,
     .achievements-grid,
     .certificates-grid {
         grid-template-columns: 1fr;
@@ -1243,11 +1579,13 @@ body::after {
 
     .skill-card,
     .project-card,
-    .achievement-card {
+    .achievement-card,
+    .repo-card {
         padding: 25px;
     }
 
-    /* Filters */
+
+    /* Project filters */
 
     .project-filters {
         gap: 9px;
@@ -1259,11 +1597,25 @@ body::after {
         font-size: 0.78rem;
     }
 
+
+    /* GitHub filter */
+
+    .repo-filter-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #repo-language-filter {
+        width: min(100%, 250px);
+    }
+
+
     /* Certificates */
 
     .certificate-card img {
         height: 240px;
     }
+
 
     /* Contact */
 
@@ -1274,10 +1626,12 @@ body::after {
     .contact-item {
         padding: 20px;
     }
+
 }
 
+
 /* =========================================
-   SMALL PHONES
+   20. SMALL PHONES
 ========================================= */
 
 @media (max-width: 400px) {
@@ -1316,17 +1670,21 @@ body::after {
         font-size: 0.74rem;
     }
 
-    .project-card {
+    .project-card,
+    .repo-card {
         padding: 23px;
     }
+
 }
 
+
 /* =========================================
-   ACCESSIBILITY
+   21. ACCESSIBILITY
 ========================================= */
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+select:focus-visible {
     outline: 2px solid var(--cyan);
     outline-offset: 4px;
 }
@@ -1341,4 +1699,5 @@ a:focus-visible {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+
 }

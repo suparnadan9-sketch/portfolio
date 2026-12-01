@@ -575,13 +575,13 @@ body.light .header {
     }
 
     50% {
-        transform: translateY(-9px);
+        transform: translateY(-10px);
     }
 }
 
 
 /* =========================================
-   7. COMMON SECTIONS
+   7. GENERAL SECTIONS
 ========================================= */
 
 .section {
@@ -595,8 +595,13 @@ body.light .header {
     margin-bottom: 50px;
 }
 
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
 .section-heading h2 {
     font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
     letter-spacing: -1px;
 }
 
@@ -604,6 +609,7 @@ body.light .header {
     color: var(--muted);
     max-width: 650px;
     margin: 15px auto 0;
+    font-size: 0.95rem;
 }
 
 
@@ -612,44 +618,25 @@ body.light .header {
 ========================================= */
 
 .about-card {
-    max-width: 900px;
+    max-width: 850px;
     margin: auto;
+
     padding: 40px;
 
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 20px;
 
-    background: var(--card);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
 
-    position: relative;
-    overflow: hidden;
-
     box-shadow: var(--shadow);
-
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.about-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    border-radius: 20px;
-    background: var(--gradient);
-}
-
-.about-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(167, 139, 250, 0.35);
 }
 
 .about-card p {
     color: var(--muted);
     margin-bottom: 18px;
+    font-size: 1rem;
 }
 
 .about-card p:last-child {
@@ -668,89 +655,76 @@ body.light .header {
 }
 
 .skill-card {
-    padding: 30px 25px;
+    padding: 30px;
 
-    border: 1px solid var(--border);
     background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
 
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
 
-    border-radius: 18px;
-
     transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
-
-    overflow: hidden;
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .skill-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(167, 139, 250, 0.5);
-    box-shadow: 0 10px 35px rgba(167, 139, 250, 0.08);
+    border-color: rgba(167, 139, 250, 0.4);
+    box-shadow: 0 15px 35px rgba(167, 139, 250, 0.08);
 }
 
 .skill-icon {
     font-size: 2rem;
     margin-bottom: 15px;
-    transition: transform 0.3s ease;
-}
-
-.skill-card:hover .skill-icon {
-    transform: scale(1.15);
 }
 
 .skill-card h3 {
     font-size: 1.1rem;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .skill-card p {
     color: var(--cyan);
     font-size: 0.85rem;
+    font-weight: 700;
     margin-bottom: 12px;
 }
 
 .skill-card small {
     color: var(--muted);
-    line-height: 1.6;
+    font-size: 0.8rem;
 }
 
 
 /* =========================================
-   10. PROJECT FILTERS
+   10. PROJECTS
 ========================================= */
 
 .project-filters {
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
-
-    margin: 0 auto 35px;
+    margin-bottom: 35px;
 }
 
 .filter-btn {
-    color: var(--muted);
-    background: rgba(255, 255, 255, 0.03);
-
-    border: 1px solid var(--border);
-    border-radius: 30px;
-
     padding: 10px 20px;
 
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    background: var(--card);
+    color: var(--muted);
+
     font-size: 0.85rem;
+
     cursor: pointer;
 
-    transition:
-        color 0.3s ease,
-        background 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: 0.3s ease;
 }
 
 .filter-btn:hover {
@@ -764,19 +738,7 @@ body.light .header {
     background: var(--gradient);
     border-color: transparent;
     font-weight: 700;
-
-    box-shadow: 0 5px 20px rgba(167, 139, 250, 0.15);
 }
-
-.filter-btn:focus-visible {
-    outline: 2px solid var(--cyan);
-    outline-offset: 4px;
-}
-
-
-/* =========================================
-   11. PROJECT CARDS
-========================================= */
 
 .projects-grid {
     display: grid;
@@ -786,38 +748,21 @@ body.light .header {
 
 .project-card {
     position: relative;
-    padding: 32px;
+    overflow: hidden;
+
+    padding: 30px;
 
     background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
 
-    border: 1px solid var(--border);
-    border-radius: 20px;
-
     transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
-
-    display: flex;
-    flex-direction: column;
-
-    overflow: hidden;
-
-    animation: cardAppear 0.4s ease both;
-}
-
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .project-card::before {
@@ -825,62 +770,47 @@ body.light .header {
     position: absolute;
     top: 0;
     left: 0;
-
     width: 100%;
-    height: 2px;
-
+    height: 3px;
     background: var(--gradient);
-
     transform: scaleX(0);
     transform-origin: left;
-
     transition: transform 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(167, 139, 250, 0.4);
+    box-shadow: 0 15px 35px rgba(167, 139, 250, 0.08);
 }
 
 .project-card:hover::before {
     transform: scaleX(1);
 }
 
-.project-card:hover {
-    transform: translateY(-9px);
-
-    border-color: rgba(103, 232, 249, 0.3);
-
-    box-shadow:
-        0 15px 40px rgba(103, 232, 249, 0.05),
-        0 15px 40px rgba(167, 139, 250, 0.05);
-}
-
 .project-number {
-    font-size: 2.5rem;
-    font-weight: 800;
-
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    opacity: 0.6;
-    margin-bottom: 10px;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
 .project-tag {
-    color: var(--cyan);
+    color: var(--purple);
     font-size: 0.75rem;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .project-card h3 {
-    font-size: 1.35rem;
-    margin-bottom: 15px;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
 }
 
 .project-card p {
     color: var(--muted);
     font-size: 0.9rem;
     margin-bottom: 20px;
-    flex-grow: 1;
 }
 
 .project-tech {
@@ -891,73 +821,51 @@ body.light .header {
 }
 
 .project-tech span {
-    color: var(--muted);
-    font-size: 0.75rem;
-
-    background: rgba(255, 255, 255, 0.03);
-
-    border: 1px solid var(--border);
-    border-radius: 20px;
-
     padding: 5px 10px;
-}
-
-.project-card:hover .project-tech span {
-    border-color: rgba(167, 139, 250, 0.25);
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.15);
+    border-radius: 20px;
+    color: var(--muted);
+    font-size: 0.7rem;
 }
 
 .project-link {
     color: var(--cyan);
+    font-size: 0.85rem;
     font-weight: 700;
-    font-size: 0.9rem;
-    margin-top: auto;
     display: inline-block;
-    transition: 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
 .project-link:hover {
-    color: var(--purple);
     transform: translateX(5px);
 }
 
 
 /* =========================================
-   12. GITHUB REPOSITORIES
+   11. GITHUB REPOSITORIES
 ========================================= */
 
 .repo-filter-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-
+    gap: 15px;
     margin-bottom: 30px;
+}
 
+.repo-filter-container label {
     color: var(--muted);
     font-size: 0.9rem;
 }
 
-
-/* Language dropdown */
-
 #repo-language-filter {
-    padding: 10px 16px;
-
-    border-radius: 10px;
+    padding: 10px 15px;
     border: 1px solid var(--border);
-
+    border-radius: 10px;
     background: var(--card);
     color: var(--text);
-
-    font: inherit;
     cursor: pointer;
-}
-
-#repo-language-filter:focus-visible {
-    border-color: var(--cyan);
-    outline: 2px solid var(--cyan);
-    outline-offset: 2px;
 }
 
 #repo-language-filter option {
@@ -965,18 +873,12 @@ body.light .header {
     color: var(--text);
 }
 
-
-/* Loading / error message */
-
 .repos-status {
     text-align: center;
     color: var(--muted);
-    padding: 30px 15px;
-    font-size: 0.95rem;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
 }
-
-
-/* Repositories grid */
 
 .repos-grid {
     display: grid;
@@ -984,114 +886,65 @@ body.light .header {
     gap: 22px;
 }
 
-
-/* Repository card */
-
 .repo-card {
     padding: 28px;
 
-    display: flex;
-    flex-direction: column;
-
     background: var(--card);
-
     border: 1px solid var(--border);
     border-radius: 18px;
 
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
 
-    min-width: 0;
-
     transition:
         transform 0.3s ease,
         border-color 0.3s ease,
         box-shadow 0.3s ease;
-
-    animation: cardAppear 0.4s ease both;
 }
 
 .repo-card:hover {
-    transform: translateY(-7px);
-
-    border-color: rgba(167, 139, 250, 0.45);
-
-    box-shadow:
-        0 12px 35px rgba(167, 139, 250, 0.08),
-        0 12px 35px rgba(103, 232, 249, 0.04);
+    transform: translateY(-8px);
+    border-color: rgba(103, 232, 249, 0.35);
+    box-shadow: 0 15px 35px rgba(103, 232, 249, 0.06);
 }
-
-
-/* Repository card top row */
 
 .repo-card-top {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-
+    align-items: center;
     margin-bottom: 18px;
 }
 
 .repo-icon {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 12px;
-
-    background: rgba(167, 139, 250, 0.1);
-    color: var(--cyan);
-
     font-size: 1.3rem;
+    color: var(--cyan);
 }
 
 .repo-stars {
-    font-size: 0.8rem;
     color: var(--muted);
-
-    padding: 6px 10px;
-
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    font-size: 0.75rem;
 }
-
-
-/* Repository title */
 
 .repo-card h3 {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     margin-bottom: 12px;
-    overflow-wrap: anywhere;
+    word-break: break-word;
 }
-
-
-/* Description */
 
 .repo-description {
     color: var(--muted);
-    font-size: 0.88rem;
-    line-height: 1.7;
-
-    margin-bottom: 22px;
-
-    flex-grow: 1;
+    font-size: 0.85rem;
+    min-height: 65px;
+    margin-bottom: 20px;
 }
-
-
-/* Repository details */
 
 .repo-meta {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-
-    margin-bottom: 22px;
-
-    font-size: 0.78rem;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.75rem;
     color: var(--muted);
 }
 
@@ -1104,9 +957,6 @@ body.light .header {
 .language-dot {
     width: 9px;
     height: 9px;
-
-    display: inline-block;
-
     border-radius: 50%;
     background: var(--purple);
 }
@@ -1115,18 +965,14 @@ body.light .header {
     color: var(--muted);
 }
 
-
-/* GitHub profile button */
-
 .github-profile-link {
-    display: flex;
-    justify-content: center;
-    margin-top: 40px;
+    text-align: center;
+    margin-top: 35px;
 }
 
 
 /* =========================================
-   13. ACHIEVEMENTS
+   12. ACHIEVEMENTS
 ========================================= */
 
 .achievements-grid {
@@ -1136,51 +982,42 @@ body.light .header {
 }
 
 .achievement-card {
+    padding: 30px;
+
     background: var(--card);
-
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-
     border: 1px solid var(--border);
-    padding: 28px;
     border-radius: 18px;
 
     transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
+        transform 0.3s ease,
+        border-color 0.3s ease;
 }
 
 .achievement-card:hover {
-    transform: translateY(-7px);
-    border-color: rgba(167, 139, 250, 0.4);
-    box-shadow: 0 10px 35px rgba(167, 139, 250, 0.08);
+    transform: translateY(-6px);
+    border-color: rgba(167, 139, 250, 0.35);
 }
 
 .achievement-icon {
+    display: inline-block;
     font-size: 2rem;
-    display: block;
     margin-bottom: 15px;
-    transition: transform 0.3s ease;
-}
-
-.achievement-card:hover .achievement-icon {
-    transform: scale(1.15) rotate(5deg);
 }
 
 .achievement-card h3 {
+    font-size: 1.05rem;
     margin-bottom: 12px;
 }
 
 .achievement-card p {
     color: var(--muted);
     font-size: 0.85rem;
-    margin-bottom: 5px;
+    margin-bottom: 7px;
 }
 
 
 /* =========================================
-   14. CERTIFICATES
+   13. CERTIFICATES
 ========================================= */
 
 .certificates-grid {
@@ -1190,36 +1027,30 @@ body.light .header {
 }
 
 .certificate-card {
-    background: var(--card);
+    overflow: hidden;
 
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 18px;
 
-    overflow: hidden;
-
     transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .certificate-card:hover {
     transform: translateY(-7px);
     border-color: rgba(103, 232, 249, 0.35);
-    box-shadow: 0 15px 40px rgba(103, 232, 249, 0.06);
+    box-shadow: 0 15px 35px rgba(103, 232, 249, 0.06);
 }
 
 .certificate-card img {
     width: 100%;
     height: 220px;
     object-fit: contain;
-    background: #ffffff;
+    background: var(--bg-light);
     padding: 10px;
-    transition: transform 0.5s ease;
-}
-
-.certificate-card:hover img {
-    transform: scale(1.04);
 }
 
 .certificate-info {
@@ -1227,18 +1058,18 @@ body.light .header {
 }
 
 .certificate-info h3 {
-    font-size: 1rem;
+    font-size: 0.95rem;
     margin-bottom: 8px;
 }
 
 .certificate-info p {
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
 }
 
 
 /* =========================================
-   15. CONTACT
+   14. CONTACT
 ========================================= */
 
 .contact-section {
@@ -1246,12 +1077,9 @@ body.light .header {
 }
 
 .contact-card {
-    max-width: 850px;
-    margin: auto;
-
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 20px;
 }
 
 .contact-item {
@@ -1700,4 +1528,160 @@ select:focus-visible {
         scroll-behavior: auto !important;
     }
 
+}
+
+
+/* =========================================
+   WEEK 4 — ACCESSIBILITY & CONTACT FORM
+========================================= */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 2000;
+    padding: 12px 18px;
+    background: var(--cyan);
+    color: #07111c;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+input,
+textarea {
+    font: inherit;
+}
+
+.contact-form-card {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: clamp(22px, 4vw, 38px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.contact-form-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.form-intro {
+    color: var(--muted);
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    color: var(--text);
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+    border-color: var(--cyan);
+}
+
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+    border-color: #d9485f;
+}
+
+.field-error {
+    min-height: 1.35em;
+    margin-top: 6px;
+    color: #ff7186;
+    font-size: 0.82rem;
+}
+
+body.light .field-error {
+    color: #b4233b;
+}
+
+.form-status {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status.success {
+    color: #0b593b;
+    background: #d9f8e8;
+    border: 1px solid #7ed6a8;
+}
+
+.form-status.error {
+    color: #8b1d2c;
+    background: #ffe1e6;
+    border: 1px solid #f3a0ae;
+}
+
+.form-submit {
+    border: 0;
+    cursor: pointer;
+}
+
+.form-note {
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-top: 14px;
+}
+
+/* Make anchor targets clear below the sticky navbar. */
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* Ensure motion is not required to understand or use the site. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }

@@ -114,16 +114,6 @@ Invalid fields display helpful error messages. Valid input displays a success me
 
 ---
 
-## 📸 Screenshots
-
-### Portfolio Homepage
-
-<!-- Add your portfolio screenshot here -->
-
-![Portfolio Screenshot](screenshots/portfolio.png)
-
----
-
 ## 📚 What I Learned
 
 Through this four-week project, I learned and practiced:
